@@ -1,0 +1,55 @@
+{
+  "name": "fold-all-editor-button",
+  "displayName": "Fold All (Editor) Button",
+  "description": "Adds a button in the editor title area to run Fold All, with Ctrl+M Ctrl+0 keybinding.",
+  "version": "0.0.1",
+  "publisher": "your-name",
+  "engines": {
+    "vscode": "^1.103.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:foldAllButton.run"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "foldAllButton.run",
+        "title": "Fold All (Editor)",
+        "icon": {
+          "light": "media/collapse.svg",
+          "dark": "media/collapse.svg"
+        }
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "foldAllButton.run",
+        "key": "ctrl+m ctrl+0",
+        "when": "editorTextFocus && !inDebugRepl"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "foldAllButton.run",
+          "group": "navigation@1"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.103.0",
+    "typescript": "^5.9.2",
+    "vsce": "^2.15.0"
+  }
+}
